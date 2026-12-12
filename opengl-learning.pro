@@ -37,6 +37,7 @@ SOURCES += \
     src/glblending.cpp \
     src/glfaceculling.cpp \
     src/glframebuffers.cpp \
+    src/glcubemaps.cpp \
 
 HEADERS += \
     src/header/glbase.h \
@@ -63,6 +64,7 @@ HEADERS += \
     src/header/glblending.h \
     src/header/glfaceculling.h \
     src/header/glframebuffers.h \
+    src/header/glcubemaps.h \
     src/header/materialproperties.h \
     src/header/model.h
 

@@ -20,7 +20,8 @@
 #include <map>
 #include <vector>
 
-unsigned int TextureFromFile(const char *path, const std::string &directory, bool gamma = false);
+unsigned int TextureFromFile(const char *path, const std::string &directory,
+                             bool gamma = false, bool mirrorImage = true);
 
 class Model
 {
@@ -30,7 +31,12 @@ public:
     std::string directory;
     bool gammaCorrection;
 
-    Model(const std::string &path, bool gamma = false) : gammaCorrection(gamma)
+    // mirrorImage：是否对贴图图像做垂直翻转，与 TextureFromFile 最后一个参数同义。
+    //   默认 true（保持历史管线行为）；不同资产的导出约定不同，由调用方按资产指定。
+    bool mirrorImage = true;
+
+    Model(const std::string &path, bool gamma = false, bool mirrorImage = true)
+        : gammaCorrection(gamma), mirrorImage(mirrorImage)
     {
         loadModel(path);
     }
@@ -154,7 +160,8 @@ private:
             if (!skip)
             {
                 Texture texture;
-                texture.id = TextureFromFile(str.C_Str(), this->directory);
+                texture.id = TextureFromFile(str.C_Str(), this->directory,
+                                             gammaCorrection, mirrorImage);
                 texture.type = typeName;
                 texture.path = str.C_Str();
                 textures.push_back(texture);
@@ -165,7 +172,8 @@ private:
     }
 };
 
-inline unsigned int TextureFromFile(const char *path, const std::string &directory, bool gamma)
+inline unsigned int TextureFromFile(const char *path, const std::string &directory,
+                                    bool gamma, bool mirrorImage)
 {
     Q_UNUSED(gamma);
 
@@ -180,7 +188,8 @@ inline unsigned int TextureFromFile(const char *path, const std::string &directo
     }
 
     // Flip vertically — equivalent to stbi_set_flip_vertically_on_load(true)
-    image = image.mirrored(false, true);
+    if (mirrorImage)
+        image = image.mirrored(false, true);
 
     // Detect channel count and choose matching OpenGL format
     GLenum format;

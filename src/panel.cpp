@@ -19,6 +19,7 @@
 #include "header/glblending.h"
 #include "header/glfaceculling.h"
 #include "header/glframebuffers.h"
+#include "header/glcubemaps.h"
 #include <QVBoxLayout>
 #include <QFrame>
 #include <QTimer>
@@ -152,7 +153,8 @@ void Panel::setupUI()
         new ActionButton("Stencil Testing", this, []() { return new GLStencilTesting(); }),
         new ActionButton("Blending", this, []() { return new GLBlending(); }),
         new ActionButton("Face Culling", this, []() { return new GLFaceCulling(); }),
-        new ActionButton("Framebuffers", this, []() { return new GLFramebuffers(); })
+        new ActionButton("Framebuffers", this, []() { return new GLFramebuffers(); }),
+        new ActionButton("Cubemaps", this, []() { return new GLCubemaps(); })
     }, false);
     addSection("Advanced Lighting", {}, false);
     addSection("PBR", {

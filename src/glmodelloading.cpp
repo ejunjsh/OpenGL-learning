@@ -73,7 +73,14 @@ void GLModelLoading::onModelSelected(int index)
 void GLModelLoading::loadModelFile(const QString &filePath)
 {
     m_model.reset();
-    m_model = std::make_unique<Model>(filePath.toStdString());
+
+    // objects/ 下各资产的贴图 V 方向约定不同：
+    // backpack 与默认管线一致；其余模型（nanosuit 等）需要额外翻转一次
+    const bool isBackpack = filePath.contains(QStringLiteral("backpack"),
+                                              Qt::CaseInsensitive);
+    const bool mirrorImage = isBackpack;
+
+    m_model = std::make_unique<Model>(filePath.toStdString(), false, mirrorImage);
 }
 
 void GLModelLoading::initializeGL()
