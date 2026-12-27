@@ -58,7 +58,7 @@ private:
     float m_pitch;          // 俯仰角，绕 X 轴旋转，负值向下，正值向上
 
     // ===== 移动与交互参数 =====
-    float m_movementSpeed;  // WASD 移动速度（单位/秒）
+    float m_movementSpeed;  // WASD / 方向键移动速度（单位/秒）
     float m_mouseSensitivity; // 鼠标灵敏度，控制视角转动速度
     float m_zoom;           // 缩放/FOV 值，控制透视投影的视野角度
 

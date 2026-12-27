@@ -39,6 +39,7 @@ SOURCES += \
     src/glframebuffers.cpp \
     src/glcubemaps.cpp \
     src/gladvanceddata.cpp \
+    src/glgeometryshader.cpp \
 
 HEADERS += \
     src/header/glbase.h \
@@ -67,6 +68,7 @@ HEADERS += \
     src/header/glframebuffers.h \
     src/header/glcubemaps.h \
     src/header/gladvanceddata.h \
+    src/header/glgeometryshader.h \
     src/header/materialproperties.h \
     src/header/model.h
 

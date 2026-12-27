@@ -21,6 +21,7 @@
 #include "header/glframebuffers.h"
 #include "header/glcubemaps.h"
 #include "header/gladvanceddata.h"
+#include "header/glgeometryshader.h"
 #include <QVBoxLayout>
 #include <QFrame>
 #include <QTimer>
@@ -156,7 +157,8 @@ void Panel::setupUI()
         new ActionButton("Face Culling", this, []() { return new GLFaceCulling(); }),
         new ActionButton("Framebuffers", this, []() { return new GLFramebuffers(); }),
         new ActionButton("Cubemaps", this, []() { return new GLCubemaps(); }),
-        new ActionButton("Advanced Data", this, []() { return new GLAdvancedData(); })
+        new ActionButton("Advanced Data", this, []() { return new GLAdvancedData(); }),
+        new ActionButton("Geometry Shader", this, []() { return new GLGeometryShader(); })
     }, false);
     addSection("Advanced Lighting", {}, false);
     addSection("PBR", {

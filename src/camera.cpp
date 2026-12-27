@@ -66,13 +66,18 @@ void Camera::processKeyboard(const QSet<int> &keys, float deltaTime)
     // 右方向
     QVector3D right = QVector3D::crossProduct(m_front, m_worldUp).normalized();
 
-    if (keys.contains(Qt::Key_W))
+    const bool goForward  = keys.contains(Qt::Key_W) || keys.contains(Qt::Key_Up);
+    const bool goBackward = keys.contains(Qt::Key_S) || keys.contains(Qt::Key_Down);
+    const bool goLeft     = keys.contains(Qt::Key_A) || keys.contains(Qt::Key_Left);
+    const bool goRight    = keys.contains(Qt::Key_D) || keys.contains(Qt::Key_Right);
+
+    if (goForward)
         m_position += horizontalFront * speed;
-    if (keys.contains(Qt::Key_S))
+    if (goBackward)
         m_position -= horizontalFront * speed;
-    if (keys.contains(Qt::Key_A))
+    if (goLeft)
         m_position -= right * speed;
-    if (keys.contains(Qt::Key_D))
+    if (goRight)
         m_position += right * speed;
     if (keys.contains(Qt::Key_Space))
         m_position += m_worldUp * speed;

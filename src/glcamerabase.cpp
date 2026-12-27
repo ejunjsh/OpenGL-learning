@@ -26,7 +26,7 @@ QString GLCameraBase::getHelpText() const
 {
     return "Mouse drag: Rotate view\n"
            "Scroll: Zoom\n"
-           "W/A/S/D: Move\n"
+           "WASD / Arrow keys: Move\n"
            "Space: Move up\n"
            "Ctrl: Move down\n"
            "Shift: Speed up\n"
@@ -35,6 +35,7 @@ QString GLCameraBase::getHelpText() const
 
 void GLCameraBase::mousePressEvent(QMouseEvent *event)
 {
+    setFocus();
     m_mousePressed = true;
     m_firstMouse = true;
     setCursor(Qt::ClosedHandCursor);
